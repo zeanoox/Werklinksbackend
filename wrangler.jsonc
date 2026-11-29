@@ -1,0 +1,16 @@
+{
+  "name": "werklinks-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "d1_databases": [
+    { "binding": "DB", "database_name": "werklinks", "database_id": "f6cc0c35-d59f-4fdb-a9ae-94c61e57523e", "migrations_dir": "migrations" }
+  ],
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    "MAIL_FROM": "website@mail.werklinks.nl",
+    "MAIL_TO": "offerte@werklinks.nl"
+  }
+  // Secrets (set with `npx wrangler secret put <NAME>`): ADMIN_TOKEN, IP_SALT
+}
