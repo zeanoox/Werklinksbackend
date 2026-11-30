@@ -8,9 +8,15 @@ each new request to `offerte@werklinks.nl` via Cloudflare Email Sending.
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
 | GET | `/api/health` | – | Health check |
-| POST | `/api/quote` | – | New quote request from the website form |
-| GET | `/api/quotes?status=new&limit=100` | `Bearer ADMIN_TOKEN` | List quote requests |
-| PATCH | `/api/quotes/:id` | `Bearer ADMIN_TOKEN` | Update `status` (`new`, `contacted`, `quoted`, `won`, `lost`) and `notes` |
+| POST | `/api/quote` | – | Customer quote request |
+| POST | `/api/partner` | – | Provider / partner sign-up |
+| POST | `/api/contact` | – | General contact message |
+| GET | `/api/list?type=quotes\|partners\|contacts&status=new` | `Bearer ADMIN_TOKEN` | List submissions |
+| PATCH | `/api/item/:type/:id` | `Bearer ADMIN_TOKEN` | Update `status` and `notes` |
+
+Each submission is stored in D1, emailed to `MAIL_TO` and confirmed to the sender by email.
+Confirmations to arbitrary addresses need the Cloudflare **Workers Paid** plan; on the free plan
+they fail quietly (`confirm_status = 'failed'`) and everything else keeps working.
 
 Spam protection: hidden honeypot field + max 5 requests per IP per hour (IPs are stored only as salted hashes).
 

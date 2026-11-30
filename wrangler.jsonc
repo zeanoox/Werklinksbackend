@@ -10,7 +10,8 @@
   "send_email": [{ "name": "EMAIL" }],
   "vars": {
     "MAIL_FROM": "website@mail.werklinks.nl",
-    "MAIL_TO": "offerte@werklinks.nl"
+    "MAIL_TO": "offerte@werklinks.nl",
+    "REPLY_TO": "offerte@werklinks.nl"
   }
   // Secrets (set with `npx wrangler secret put <NAME>`): ADMIN_TOKEN, IP_SALT
 }
