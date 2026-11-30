@@ -116,19 +116,19 @@ function confirmation(type, ref, q) {
   if (type === 'quote') {
     subject = en ? 'We received your quote request (' + ref + ')' : 'We hebben uw offerteaanvraag ontvangen (' + ref + ')';
     body = en
-      ? '<p>Dear ' + esc(q.name) + ',</p><p>Thank you for your request. We have received it and <b>will contact you within 24 hours (working days)</b> with a quote or a few short questions.</p>' +
+      ? '<p>Dear ' + esc(q.name) + ',</p><p>Thank you for your request. We have received it and <b>will contact you as soon as possible</b> with a quote or a few short questions.</p>' +
         summaryTable([['Reference', ref], ['Service', q.service], ['Location', q.location], ['Frequency', q.frequency]]) +
         '<p>Anything to add? Simply reply to this email.</p>' + SIGN_EN
-      : '<p>Beste ' + esc(q.name) + ',</p><p>Bedankt voor uw aanvraag. We hebben deze goed ontvangen en <b>nemen binnen 24 uur (werkdagen) contact met u op</b> met een offerte of een paar korte vragen.</p>' +
+      : '<p>Beste ' + esc(q.name) + ',</p><p>Bedankt voor uw aanvraag. We hebben deze goed ontvangen en <b>nemen zo snel mogelijk contact met u op</b> met een offerte of een paar korte vragen.</p>' +
         summaryTable([['Referentie', ref], ['Dienst', q.service], ['Locatie', q.location], ['Frequentie', q.frequency]]) +
         '<p>Wilt u nog iets aanvullen? Beantwoord dan gewoon deze e-mail.</p>' + SIGN_NL;
   } else if (type === 'partner') {
     subject = en ? 'Thank you for registering as a Werklinks partner (' + ref + ')' : 'Bedankt voor uw aanmelding als partner van Werklinks (' + ref + ')';
     body = en
-      ? '<p>Dear ' + esc(q.contact_name) + ',</p><p>Thank you for registering ' + esc(q.company) + ' as a partner. <b>We will contact you within 2 working days</b> for a short introduction call.</p>' +
+      ? '<p>Dear ' + esc(q.contact_name) + ',</p><p>Thank you for registering ' + esc(q.company) + ' as a partner. <b>We will email you within 2 working days</b> for a short introduction.</p>' +
         '<p>To speed things up, please have these ready: a recent Chamber of Commerce (KvK) extract, proof of business liability insurance, and your rates.</p>' +
         summaryTable([['Reference', ref], ['Services', q.services], ['Service area', q.area]]) + SIGN_EN
-      : '<p>Beste ' + esc(q.contact_name) + ',</p><p>Bedankt voor de aanmelding van ' + esc(q.company) + ' als partner. <b>We nemen binnen 2 werkdagen contact met u op</b> voor een kort kennismakingsgesprek.</p>' +
+      : '<p>Beste ' + esc(q.contact_name) + ',</p><p>Bedankt voor de aanmelding van ' + esc(q.company) + ' als partner. <b>We nemen binnen 2 werkdagen per e-mail contact met u op</b> voor een korte kennismaking.</p>' +
         '<p>Om snel te kunnen starten vragen we u alvast klaar te leggen: een recent KvK-uittreksel, bewijs van uw bedrijfsaansprakelijkheidsverzekering en uw tarieven.</p>' +
         summaryTable([['Referentie', ref], ['Diensten', q.services], ['Werkgebied', q.area]]) + SIGN_NL;
   } else {
