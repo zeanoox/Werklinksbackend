@@ -19,7 +19,7 @@ const FORMS = {
     table: 'quotes',
     prefix: 'WL',
     fields: { name: 120, company: 160, email: 200, phone: 40, customer_type: 80, service: 120, frequency: 60, location: 120, start_date: 10, message: 4000 },
-    required: ['name', 'email', 'phone', 'customer_type', 'service', 'frequency', 'location', 'message'],
+    required: ['name', 'email', 'customer_type', 'service', 'frequency', 'location', 'message'],
     labels: { name: 'Naam', company: 'Bedrijf', email: 'E-mail', phone: 'Telefoon', customer_type: 'Type klant', service: 'Dienst', frequency: 'Frequentie', location: 'Locatie', start_date: 'Startdatum', message: 'Omschrijving' },
     adminSubject: function (ref, q) { return 'Offerteaanvraag ' + ref + ': ' + q.service + ' (' + q.location + ')'; }
   },
